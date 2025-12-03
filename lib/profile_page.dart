@@ -16,16 +16,29 @@ class ProfilePage extends StatelessWidget {
           style: TextStyle(fontWeight: FontWeight.w600),
         ),
       ),
+
       body: Center(
         child: SingleChildScrollView(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              CircleAvatar(
-                radius: 60,
-                backgroundImage: AssetImage("assets/images/photo.jpg"),
+
+              Container(
+                height: 150,
+                width: 150,
+                clipBehavior: Clip.hardEdge,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                ),
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.vertical,
+                  child: Image.asset(
+                    "assets/images/photo.jpg",
+                    fit: BoxFit.cover,
+                  ),
+                ),
               ),
+
               SizedBox(height: 15),
               Text(
                 "Farjana Yasmen Shuva",
@@ -43,6 +56,7 @@ class ProfilePage extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 20),
+
               Card(
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
@@ -69,6 +83,7 @@ class ProfilePage extends StatelessWidget {
                   ),
                 ),
               ),
+
               SizedBox(height: 20),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
